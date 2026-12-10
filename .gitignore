@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+*.local
+*.pfx
+*.pem
+*.key
+
+# Private data
+Uploads/
+*.backup
+*.dump
+
+# Visual Studio / .NET (.vs holds Copilot chat history)
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.Backup.tmp
+
+# Node
+node_modules/
+dist/
+*.log

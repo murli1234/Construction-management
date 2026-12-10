@@ -1,0 +1,262 @@
+.page {
+    width: 100%;
+    padding: 24px;
+    color: #202936;
+    animation: fadeIn 0.25s ease;
+  }
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  
+  .header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  
+  .header p {
+    margin: 7px 0 0;
+    color: #7b8492;
+    font-size: 13px;
+  }
+  
+  .refreshButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #e1e5eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+  
+  .refreshButton:hover {
+    background: #f5f7fa;
+    border-color: #cbd2dc;
+  }
+  
+  .refreshButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  .summaryCard {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: fit-content;
+    min-width: 270px;
+    padding: 20px 24px;
+    margin-bottom: 26px;
+    border: 1px solid #e8ebf0;
+    border-radius: 12px;
+    background: #fff;
+  }
+  
+  .summaryIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: #edf4ff;
+    color: #3675cf;
+  }
+  
+  .summaryCard span {
+    color: #7b8492;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  
+  .summaryCard h2 {
+    margin: 5px 0 0;
+    color: #202936;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  
+  .searchBox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 320px;
+    max-width: 100%;
+    padding: 10px 13px;
+    border: 1px solid #e1e5eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #929baa;
+  }
+  
+  .searchBox:focus-within {
+    border-color: #7ba5df;
+    box-shadow: 0 0 0 3px rgba(54, 117, 207, 0.08);
+  }
+  
+  .searchBox input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #344054;
+    font-size: 13px;
+  }
+  
+  .searchBox input::placeholder {
+    color: #a0a8b4;
+  }
+  
+  .recordCount {
+    color: #7b8492;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  
+  .tableContainer {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e8ebf0;
+    border-radius: 12px;
+    background: #fff;
+  }
+  
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+  }
+  
+  .table th {
+    padding: 15px 18px;
+    border-bottom: 1px solid #e8ebf0;
+    background: #f8f9fb;
+    color: #667085;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  
+  .table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #f0f1f4;
+    color: #4b5565;
+    font-size: 13px;
+  }
+  
+  .table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .table tbody tr:hover {
+    background: #fafbfd;
+  }
+  
+  .labourName {
+    color: #263446 !important;
+    font-weight: 600;
+  }
+  
+  .amountColumn {
+    text-align: right !important;
+    font-weight: 650 !important;
+    color: #263e62 !important;
+  }
+  
+  .emptyState {
+    height: 130px;
+    text-align: center !important;
+    color: #8993a2 !important;
+  }
+  
+  .error {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #f2caca;
+    border-radius: 8px;
+    background: #fff6f6;
+    color: #bb3636;
+    font-size: 13px;
+  }
+  
+  .error button {
+    border: none;
+    background: transparent;
+    color: #a72c2c;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  
+  .note {
+    margin-top: 15px;
+    color: #929baa;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @media (max-width: 650px) {
+    .page {
+      padding: 16px;
+    }
+  
+    .header {
+      align-items: flex-start;
+    }
+  
+    .header h1 {
+      font-size: 21px;
+    }
+  
+    .summaryCard {
+      width: 100%;
+    }
+  
+    .toolbar {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  
+    .searchBox {
+      width: 100%;
+    }
+  }

@@ -1,0 +1,685 @@
+
+/* =========================================
+   PETTY CASH - MAIN PAGE
+========================================= */
+
+.page {
+    width: 100%;
+    min-height: 100%;
+    padding: 28px 30px;
+    color: #202b3c;
+    animation: pageEnter 0.25s ease;
+  }
+  
+  @keyframes pageEnter {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .pageHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  
+  .breadcrumb {
+    color: #8994a5;
+    font-size: 12px;
+    margin-bottom: 9px;
+  }
+  
+  .pageHeader h1 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  
+  .pageHeader p {
+    margin: 7px 0 0;
+    color: #8994a5;
+    font-size: 13px;
+  }
+  
+  .headerActions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  /* =========================================
+     BUTTONS
+  ========================================= */
+  
+  .refreshButton,
+  .addButton,
+  .searchButton,
+  .cancelButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+  
+  .refreshButton {
+    color: #44536a;
+    background: #fff;
+    border: 1px solid #e2e7ef;
+  }
+  
+  .refreshButton:hover {
+    background: #f5f7fa;
+  }
+  
+  .addButton,
+  .searchButton {
+    color: #fff;
+    background: #2463d3;
+    border: 1px solid #2463d3;
+  }
+  
+  .addButton:hover,
+  .searchButton:hover {
+    background: #174fae;
+  }
+  
+  .refreshButton:disabled,
+  .addButton:disabled,
+  .searchButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  /* =========================================
+     SUMMARY CARDS
+  ========================================= */
+  
+  .summaryGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+  }
+  
+  .summaryCard {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 105px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #edf0f5;
+    border-radius: 11px;
+    box-shadow: 0 2px 9px rgba(25, 42, 70, 0.035);
+  }
+  
+  .summaryIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+  }
+  
+  .blueIcon {
+    color: #3475dc;
+    background: #edf4ff;
+  }
+  
+  .greenIcon {
+    color: #1c9a69;
+    background: #eaf8f1;
+  }
+  
+  .purpleIcon {
+    color: #8254cf;
+    background: #f3edff;
+  }
+  
+  .summaryCard span {
+    display: block;
+    color: #8792a3;
+    font-size: 12px;
+    margin-bottom: 7px;
+  }
+  
+  .summaryCard h2 {
+    margin: 0;
+    color: #202b3c;
+    font-size: 19px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  
+  /* =========================================
+     RECORDS TABLE
+  ========================================= */
+  
+  .recordsCard {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #edf0f5;
+    border-radius: 11px;
+    box-shadow: 0 2px 9px rgba(25, 42, 70, 0.035);
+  }
+  
+  .recordsHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 23px 17px;
+  }
+  
+  .recordsHeader h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  
+  .recordCount {
+    color: #8994a5;
+    font-size: 12px;
+  }
+  
+  .searchRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 23px 18px;
+  }
+  
+  .searchBox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    max-width: 430px;
+    height: 41px;
+    padding: 0 12px;
+    color: #8994a5;
+    background: #fff;
+    border: 1px solid #e5e9f0;
+    border-radius: 7px;
+  }
+  
+  .searchBox input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    color: #263449;
+    font-size: 13px;
+    background: transparent;
+  }
+  
+  .searchBox input::placeholder {
+    color: #a1aab8;
+  }
+  
+  .searchButton {
+    height: 41px;
+  }
+  
+  .tableWrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+  
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+  }
+  
+  .table thead {
+    background: #f7f9fc;
+  }
+  
+  .table th {
+    padding: 14px 20px;
+    color: #8490a2;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.55px;
+  }
+  
+  .table td {
+    padding: 16px 20px;
+    border-top: 1px solid #eff1f5;
+    color: #536176;
+    font-size: 12px;
+  }
+  
+  .table tbody tr:hover {
+    background: #fafcff;
+  }
+  
+  .paymentId {
+    color: #2864c9;
+    font-weight: 700;
+  }
+  
+  .primaryText {
+    color: #263449;
+    font-weight: 600;
+  }
+  
+  .table td small {
+    display: block;
+    margin-top: 4px;
+    color: #8994a5;
+    font-size: 11px;
+  }
+  
+  .amount {
+    color: #18875f !important;
+    font-weight: 700;
+  }
+  
+  .rowActions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .editButton,
+  .deleteButton,
+  .closeButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+  
+  .editButton,
+  .deleteButton {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+  }
+  
+  .editButton {
+    color: #3475dc;
+    background: #edf4ff;
+  }
+  
+  .deleteButton {
+    color: #df5a5a;
+    background: #fff0f0;
+  }
+  
+  .editButton:hover {
+    background: #dceaff;
+  }
+  
+  .deleteButton:hover {
+    background: #ffe0e0;
+  }
+  
+  .emptyState {
+    padding: 38px 15px !important;
+    text-align: center;
+    color: #8994a5 !important;
+  }
+  
+  .errorMessage {
+    margin: 0 0 15px;
+    padding: 11px 14px;
+    color: #b42318;
+    background: #fff1f0;
+    border: 1px solid #ffd6d2;
+    border-radius: 7px;
+    font-size: 13px;
+  }
+  
+  /* =========================================
+     DRAWER
+  ========================================= */
+  
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: flex-end;
+    background: rgba(19, 29, 45, 0.35);
+    backdrop-filter: blur(3px);
+    animation: fadeIn 0.2s ease;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  .drawer {
+    display: flex;
+    flex-direction: column;
+    width: min(510px, 100%);
+    height: 100%;
+    min-height: 0;
+    background: #fff;
+    box-shadow: -12px 0 40px rgba(20, 34, 55, 0.13);
+    animation: drawerIn 0.25s ease;
+  }
+  
+  @keyframes drawerIn {
+    from {
+      transform: translateX(35px);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  
+  .drawerHeader {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 27px 27px 22px;
+    border-bottom: 1px solid #edf0f5;
+  }
+  
+  .drawerEyebrow {
+    color: #3475dc;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  
+  .drawerHeader h2 {
+    margin: 9px 0 0;
+    color: #202b3c;
+    font-size: 21px;
+    font-weight: 700;
+  }
+  
+  .closeButton {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    color: #778397;
+    background: #f3f5f8;
+    border-radius: 8px;
+  }
+  
+  .closeButton:hover {
+    color: #263449;
+    background: #e9edf3;
+  }
+  
+  /* Important: Form must fill remaining drawer height */
+  .drawer > form {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+  
+  /* Scrollable form area */
+  .drawerBody {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 25px 27px;
+    background: #fbfcfe;
+  }
+  
+  .formCard {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #e8edf4;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(25, 42, 70, 0.035);
+  }
+  
+  .formPlaceholder {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    width: 100%;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  
+  .formPlaceholder label {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  
+  .formPlaceholder input {
+    display: block;
+    width: 100%;
+    height: 45px;
+    padding: 0 13px;
+    color: #263449;
+    background: #fff;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .formPlaceholder input:focus {
+    border-color: #3475dc;
+    box-shadow: 0 0 0 3px rgba(52, 117, 220, 0.10);
+  }
+  
+  /* Fixed drawer footer */
+  .drawerFooter {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 27px;
+    border-top: 1px solid #edf0f5;
+    background: #fff;
+  }
+  
+  .drawerFooter button {
+    min-width: 105px;
+    height: 43px;
+  }
+  
+  .cancelButton {
+    color: #536176;
+    background: #fff;
+    border: 1px solid #e2e7ef;
+  }
+  
+  .cancelButton:hover {
+    background: #f5f7fa;
+  }
+  
+  .drawerFooter .addButton:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  
+  /* =========================================
+     SEARCHABLE EMPLOYEE DROPDOWN
+  ========================================= */
+  
+  .pettyEmployeeSelect {
+    position: relative;
+    width: 100%;
+  }
+  
+  .pettyEmployeeInput {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .pettyEmployeeInput input {
+    width: 100%;
+    height: 45px;
+    padding: 0 40px 0 13px;
+    color: #263449;
+    background: #fff;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .pettyEmployeeInput input:focus {
+    border-color: #3475dc;
+    box-shadow: 0 0 0 3px rgba(52, 117, 220, 0.10);
+  }
+  
+  .pettyEmployeeInput svg {
+    position: absolute;
+    right: 13px;
+    color: #8995a7;
+    pointer-events: none;
+  }
+  
+  .pettyEmployeeOptions {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    max-height: 220px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #e1e6ee;
+    border-radius: 9px;
+    box-shadow: 0 8px 24px rgba(25, 42, 70, 0.12);
+  }
+  
+  .pettyEmployeeOptions button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+    padding: 11px 14px;
+    border: 0;
+    border-bottom: 1px solid #f0f2f5;
+    background: #fff;
+    color: #263449;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  
+  .pettyEmployeeOptions button:last-child {
+    border-bottom: none;
+  }
+  
+  .pettyEmployeeOptions button:hover {
+    background: #f3f6fc;
+  }
+  
+  .pettyEmployeeOptions button strong {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  
+  .pettyEmployeeOptions button small {
+    color: #78869a;
+    font-size: 11px;
+  }
+  
+  .pettyEmployeeEmpty {
+    padding: 16px;
+    color: #8490a1;
+    font-size: 13px;
+    text-align: center;
+  }
+  
+  /* =========================================
+     RESPONSIVE
+  ========================================= */
+  
+  @media (max-width: 1100px) {
+    .summaryGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .page {
+      padding: 20px 14px;
+    }
+  
+    .pageHeader {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  
+    .headerActions {
+      width: 100%;
+    }
+  
+    .summaryGrid {
+      grid-template-columns: 1fr;
+    }
+  
+    .searchRow {
+      flex-wrap: wrap;
+      padding: 0 14px 15px;
+    }
+  
+    .searchBox {
+      max-width: none;
+      flex-basis: 100%;
+    }
+  
+    .drawerHeader,
+    .drawerBody {
+      padding-left: 18px;
+      padding-right: 18px;
+    }
+  
+    .drawerFooter {
+      padding: 14px 18px;
+    }
+  
+    .formCard {
+      padding: 17px;
+    }
+  }
+  

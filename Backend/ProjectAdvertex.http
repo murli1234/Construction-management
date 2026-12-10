@@ -1,0 +1,6 @@
+@ProjectAdvertex_HostAddress = http://localhost:5194
+
+GET {{ProjectAdvertex_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
